@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
 import { SiteLayout, RouteError, RouteNotFound } from "../components/site/SiteLayout";
 import { MovieGrid, Pager } from "../components/site/MovieCard";
 import { lugandaQuery } from "../lib/moviemax.queries";
@@ -37,7 +36,7 @@ function LugandaPage() {
   const search = Route.useSearch();
   const kind = search.kind ?? "movies";
   const page = Math.min(search.page ?? 1, 1000);
-  const { data } = useSuspenseQuery(lugandaQuery({ kind, page }));
+  const data = Route.useLoaderData();
   return (
     <SiteLayout>
       <header>

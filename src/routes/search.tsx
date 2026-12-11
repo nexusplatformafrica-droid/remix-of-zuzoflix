@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
 import { SiteLayout, RouteError, RouteNotFound } from "../components/site/SiteLayout";
 import { MovieGrid } from "../components/site/MovieCard";
 import { searchQuery } from "../lib/moviemax.queries";
@@ -13,9 +12,7 @@ export const Route = createFileRoute("/search")({
     return text ? { q: text } : {};
   },
   loaderDeps: ({ search }) => ({ q: search.q ?? "" }),
-  loader: async ({ context, deps }) => {
-    if (deps.q) await context.queryClient.ensureQueryData(searchQuery(deps.q));
-  },
+  loader: ({ context, deps }) => (deps.q ? context.queryClient.ensureQueryData(searchQuery(deps.q)) : null),
   head: () => ({
     meta: [
       { title: "Search — Fojik" },
@@ -33,7 +30,8 @@ export const Route = createFileRoute("/search")({
 });
 
 function Results({ q }: { q: string }) {
-  const { data } = useSuspenseQuery(searchQuery(q));
+  const data = Route.useLoaderData();
+  if (!data) return null;
   if (data.english.length + data.luganda.length === 0) {
     return <div className="mmx-note">No results for “{q}”.</div>;
   }

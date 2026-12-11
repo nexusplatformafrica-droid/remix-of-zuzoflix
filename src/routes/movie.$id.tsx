@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { Download, Play, Star } from "lucide-react";
 import { SiteLayout, RouteError, RouteNotFound } from "../components/site/SiteLayout";
 import { MovieGrid } from "../components/site/MovieCard";
@@ -36,8 +36,7 @@ export const Route = createFileRoute("/movie/$id")({
 });
 
 function MoviePage() {
-  const { id } = Route.useParams();
-  const { data } = useSuspenseQuery(englishTitleQuery(id));
+  const data = Route.useLoaderData();
   const isSeries = data.kind === "series" && data.seasons.length > 0;
   const [season, setSeason] = useState(() => data.seasons[0]?.season ?? 1);
   const [episode, setEpisode] = useState(1);

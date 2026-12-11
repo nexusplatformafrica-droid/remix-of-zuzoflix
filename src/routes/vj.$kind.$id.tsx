@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
 import { Download, Play } from "lucide-react";
 import { SiteLayout, RouteError, RouteNotFound } from "../components/site/SiteLayout";
 import { lugandaTitleQuery } from "../lib/moviemax.queries";
@@ -43,8 +42,7 @@ export const Route = createFileRoute("/vj/$kind/$id")({
 });
 
 function LugandaTitlePage() {
-  const params = Route.useParams();
-  const { data } = useSuspenseQuery(lugandaTitleQuery(parseKind(params.kind), params.id));
+  const data = Route.useLoaderData();
   const seasons = data.seasons.filter((s) => s.episodes.length > 0);
   const isSeries = seasons.length > 0;
   const [seasonNo, setSeasonNo] = useState(() => seasons[0]?.season ?? 1);

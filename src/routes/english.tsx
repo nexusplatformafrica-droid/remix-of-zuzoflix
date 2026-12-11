@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
 import { SiteLayout, RouteError, RouteNotFound } from "../components/site/SiteLayout";
 import { MovieGrid, Pager } from "../components/site/MovieCard";
 import { englishQuery } from "../lib/moviemax.queries";
@@ -47,7 +46,7 @@ function EnglishPage() {
   const type = search.type ?? "";
   const genre = search.genre ?? "";
   const page = Math.min(search.page ?? 1, 500);
-  const { data } = useSuspenseQuery(englishQuery({ type, genre, page }));
+  const data = Route.useLoaderData();
   const base = TYPE_LABELS[type] ?? "English Movies & Series";
   const title = genre ? `${genre} — ${base}` : base;
   return (

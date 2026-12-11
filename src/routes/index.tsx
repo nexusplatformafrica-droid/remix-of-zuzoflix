@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
 import { SiteLayout, RouteError, RouteNotFound } from "../components/site/SiteLayout";
 import { CardCarousel, MovieGrid, TitleLink } from "../components/site/MovieCard";
 import { homeQuery } from "../lib/moviemax.queries";
@@ -90,7 +89,8 @@ function HeroSlider({ cards }: { cards: Card[] }) {
 }
 
 function Index() {
-  const { data } = useSuspenseQuery(homeQuery);
+  // Loader data (not a second query read) feeds the page: the query cache is not sent to the browser, so reading it during hydration would refetch and mismatch.
+  const data = Route.useLoaderData();
   const empty =
     data.featured.length + data.movies.length + data.series.length + data.luganda.length + data.hero.length === 0;
   return (

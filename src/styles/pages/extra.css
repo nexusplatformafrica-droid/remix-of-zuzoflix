@@ -8,7 +8,7 @@
 .mmx-feat article.item { width: 100% !important; }
 .module .content .items .item .poster img { height: 100%; object-fit: cover; left: 0; }
 .mmx-ico { display: inline-block; vertical-align: -2px; }
-.mmx-logo { font-size: 26px; font-weight: 700; line-height: 70px; color: #fff; letter-spacing: 0.5px; white-space: nowrap; }
+.mmx-logo { display: block; font-size: 26px; font-weight: 700; line-height: 34px; color: #fff; letter-spacing: 0.5px; white-space: nowrap; }
 .mmx-logo b { color: #e50914; }
 .mmx-btn { cursor: pointer; border: 0; background: rgba(255,255,255,0.08); color: #fff; padding: 8px 14px; border-radius: 3px; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
 .mmx-btn:hover, .mmx-btn.on { background: #e50914; color: #fff; }
