@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Clapperboard, Download, Home, Languages, Tv } from "lucide-react";
+import { Clapperboard, Download, Home, Mic, Tv } from "lucide-react";
 
 type InstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -56,7 +56,7 @@ export function MobileBottomNav() {
         <span>Home</span>
       </Link>
       <Link to="/luganda" activeProps={{ className: "active" }}>
-        <Languages size={21} aria-hidden="true" />
+        <Mic size={21} aria-hidden="true" />
         <span>Luganda</span>
       </Link>
       <Link

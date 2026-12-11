@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { notFound } from "@tanstack/react-router";
 import { z } from "zod";
+import { filterLuganda, lugandaFilterOptions } from "./luganda-filters";
 import {
   mmx,
   publicMedia,
@@ -110,13 +111,22 @@ export const browseEnglish = createServerFn({ method: "GET" })
 
 export const listLuganda = createServerFn({ method: "GET" })
   .inputValidator((d) =>
-    z.object({ kind: z.enum(["movies", "tv-shows"]), page: z.number().int().min(1).max(1000) }).parse(d),
+    z.object({
+      kind: z.enum(["movies", "tv-shows"]), page: z.number().int().min(1).max(1000),
+      vj: z.string().max(100).default(""), genre: z.string().max(100).default(""),
+    }).parse(d),
   )
-  .handler(async ({ data }): Promise<{ items: Card[]; lastPage: number }> => {
-    const res = await mmx<RawLugandaList>(
-      `/luganda/narabox?kind=${data.kind}&page=${data.page}&per_page=${PER_PAGE}`,
-    );
-    return { items: (res.items ?? []).map(lugandaCard), lastPage: res.meta?.last_page ?? data.page };
+  .handler(async ({ data }) => {
+    const catalog = await mmx<{ movies?: RawLuganda[]; series?: RawLuganda[] }>("/luganda/catalog");
+    const all = data.kind === "movies" ? (catalog.movies ?? []) : (catalog.series ?? []);
+    const filters = lugandaFilterOptions(all);
+    const filtered = filterLuganda(all, data.vj, data.genre);
+    const lastPage = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+    const page = Math.min(data.page, lastPage);
+    return {
+      items: filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE).map(lugandaCard),
+      lastPage, page, filters,
+    };
   });
 
 type RawTitle = RawCatalog & {

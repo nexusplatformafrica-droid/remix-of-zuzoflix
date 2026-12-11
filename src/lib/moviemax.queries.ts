@@ -42,9 +42,9 @@ export const englishQuery = (p: EnglishBrowse) =>
     staleTime: FIVE_MIN,
   });
 
-export const lugandaQuery = (p: { kind: "movies" | "tv-shows"; page: number }) =>
+export const lugandaQuery = (p: { kind: "movies" | "tv-shows"; page: number; vj?: string; genre?: string }) =>
   queryOptions({
-    queryKey: ["luganda", p.kind, p.page],
+    queryKey: ["luganda", p.kind, p.page, p.vj ?? "", p.genre ?? ""],
     queryFn: () => listLuganda({ data: p }),
     staleTime: FIVE_MIN,
   });

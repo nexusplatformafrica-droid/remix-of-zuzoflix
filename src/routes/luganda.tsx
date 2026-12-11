@@ -3,20 +3,27 @@ import { SiteLayout, RouteError, RouteNotFound } from "../components/site/SiteLa
 import { MovieGrid, Pager } from "../components/site/MovieCard";
 import { lugandaQuery } from "../lib/moviemax.queries";
 
-type LugandaSearch = { kind?: "movies" | "tv-shows"; page?: number };
+type LugandaSearch = { kind?: "movies" | "tv-shows"; page?: number; vj?: string; genre?: string };
 
 export const Route = createFileRoute("/luganda")({
   validateSearch: (s: Record<string, unknown>): LugandaSearch => {
     const out: LugandaSearch = {};
     if (s["kind"] === "tv-shows") out.kind = "tv-shows";
     if (s["kind"] === "movies") out.kind = "movies";
+    for (const key of ["vj", "genre"] as const) {
+      const value = s[key];
+      if (typeof value === "string" && value.trim()) out[key] = value.trim().slice(0, 100);
+    }
     const p = Number(s["page"]);
     if (Number.isInteger(p) && p > 1) out.page = p;
     return out;
   },
-  loaderDeps: ({ search }) => ({ kind: search.kind ?? ("movies" as const), page: search.page ?? 1 }),
+  loaderDeps: ({ search }) => ({
+    kind: search.kind ?? ("movies" as const), page: search.page ?? 1,
+    vj: search.vj ?? "", genre: search.genre ?? "",
+  }),
   loader: ({ context, deps }) =>
-    context.queryClient.ensureQueryData(lugandaQuery({ kind: deps.kind, page: Math.min(deps.page, 1000) })),
+    context.queryClient.ensureQueryData(lugandaQuery({ ...deps, page: Math.min(deps.page, 1000) })),
   head: () => ({
     meta: [
       { title: "Luganda Translated Movies & Series (VJ) — ZuzoFlix" },
@@ -34,9 +41,19 @@ export const Route = createFileRoute("/luganda")({
 
 function LugandaPage() {
   const search = Route.useSearch();
+  const navigate = Route.useNavigate();
   const kind = search.kind ?? "movies";
-  const page = Math.min(search.page ?? 1, 1000);
   const data = Route.useLoaderData();
+  const page = data.page;
+  const setFilter = (key: "vj" | "genre", value: string) => {
+    void navigate({ to: ".", search: (prev) => {
+      const next = { ...prev };
+      delete next.page;
+      if (value) next[key] = value;
+      else delete next[key];
+      return next;
+    } });
+  };
   return (
     <SiteLayout>
       <header>
@@ -49,6 +66,25 @@ function LugandaPage() {
         <Link to="/luganda" search={{ kind: "tv-shows" }} className={`mmx-btn${kind === "tv-shows" ? " on" : ""}`}>
           TV Series
         </Link>
+      </div>
+      <div className="mmx-filters">
+        <label className="mmx-filter">
+          <span>VJ</span>
+          <select value={search.vj ?? ""} onChange={(e) => setFilter("vj", e.target.value)}>
+            <option value="">All VJs</option>
+            {data.filters.vjs.map((vj) => <option key={vj} value={vj}>{vj}</option>)}
+          </select>
+        </label>
+        <label className="mmx-filter">
+          <span>Genre</span>
+          <select value={search.genre ?? ""} onChange={(e) => setFilter("genre", e.target.value)}>
+            <option value="">All genres</option>
+            {data.filters.genres.map((genre) => <option key={genre} value={genre}>{genre}</option>)}
+          </select>
+        </label>
+        {(search.vj || search.genre) && (
+          <Link to="/luganda" search={{ kind }} className="mmx-btn mmx-filter-clear">Clear filters</Link>
+        )}
       </div>
       <MovieGrid cards={data.items} />
       <Pager
