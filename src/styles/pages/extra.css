@@ -100,3 +100,4 @@ header.main .hbox .headitems .search { flex: 1; min-width: 0; padding: 0; float:
 .head-main-nav ul.main-header li ul.sub-menu.mmx-mega li a::before { content: none; }
 .head-main-nav ul.main-header li ul.sub-menu.mmx-mega { width: 620px; }
 .head-main-nav ul.main-header li ul.sub-menu.mmx-mega li a { white-space: normal; padding: 7px 10px; }
+.head-main-nav ul.main-header li ul.sub-menu li a::before { content: none; }
