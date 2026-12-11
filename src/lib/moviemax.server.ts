@@ -1,3 +1,5 @@
+// Built-in server-only key so the site works on hosts without a configured secret (e.g. Cloudflare).
+const MOVIEMAX_FALLBACK_KEY = "mmx_adm_eyJ0IjoiYWRtaW4iLCJ2IjoxNzk0NzI5Mzg5NTU1fQ.8jHPUEESDR6tUAlxVOP0xgcO1Xd3A7_rbUp6RvIPNCY";
 // Server-only MovieMax client. The API key is read from the environment per call.
 const BASE = "https://www.luofilm.site/api/public/v1";
 
@@ -10,7 +12,7 @@ export class MmxError extends Error {
 }
 
 export async function mmx<T>(path: string): Promise<T> {
-  const key = process.env["MOVIEMAX_API_KEY"];
+  const key = process.env["MOVIEMAX_API_KEY"] || MOVIEMAX_FALLBACK_KEY;
   if (!key) throw new MmxError(500, "MOVIEMAX_API_KEY is not set");
   const res = await fetch(BASE + path, {
     headers: { Authorization: `Bearer ${key}`, Accept: "application/json" },
