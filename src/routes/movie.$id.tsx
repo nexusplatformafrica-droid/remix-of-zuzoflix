@@ -47,7 +47,8 @@ function MoviePage() {
 
   const se = isSeries ? season : 0;
   const ep = isSeries ? episode : 0;
-  const sources = useQuery({ ...englishSourcesQuery(data.id, se, ep), enabled: playing });
+  // Loaded straight away so the download links show without pressing play.
+  const sources = useQuery(englishSourcesQuery(data.id, se, ep));
   const list = sources.data ?? [];
   const current = list[Math.min(quality, Math.max(0, list.length - 1))];
   const episodesInSeason = data.seasons.find((s) => s.season === season)?.episodes ?? 0;
@@ -127,17 +128,21 @@ function MoviePage() {
           </div>
         )}
 
-        {!playing && (
-          <div className="mmx-btns">
-            <button type="button" className="mmx-btn" onClick={() => setPlaying(true)}>
-              <Download size={15} /> Show download &amp; subtitle links
-            </button>
-          </div>
-        )}
+        {sources.isPending && <p className="mmx-loading">Loading download links…</p>}
 
-        {playing && list.length > 0 && (
+        {list.length > 0 && (
           <div className="mmx-block" style={{ padding: 0 }}>
-            <h2>Quality</h2>
+            <h2>Download</h2>
+            <div className="mmx-btns">
+              {list
+                .filter((s) => s.downloadUrl)
+                .map((s) => (
+                  <a key={s.playUrl} className="mmx-btn" href={s.downloadUrl ?? undefined}>
+                    <Download size={15} /> {s.resolution}p{s.size ? ` (${s.size})` : ""}
+                  </a>
+                ))}
+            </div>
+            <h2>Player quality</h2>
             <div className="mmx-btns">
               {list.map((s, i) => (
                 <button
@@ -150,16 +155,6 @@ function MoviePage() {
                   {s.resolution}p
                 </button>
               ))}
-            </div>
-            <h2>Download</h2>
-            <div className="mmx-btns">
-              {list
-                .filter((s) => s.downloadUrl)
-                .map((s) => (
-                  <a key={s.playUrl} className="mmx-btn" href={s.downloadUrl ?? undefined}>
-                    <Download size={15} /> {s.resolution}p{s.size ? ` (${s.size})` : ""}
-                  </a>
-                ))}
             </div>
             {chosenSub?.download && (
               <>

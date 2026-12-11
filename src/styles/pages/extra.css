@@ -45,3 +45,55 @@ header.responsive .aresp { display: flex; align-items: center; justify-content: 
 .mmx-dot { display: inline-block; cursor: pointer; padding: 6px 0; }
 .mmx-dot span { display: block; width: 20px; height: 3px; margin: 0 4px; background: #fff; opacity: 0.4; }
 .mmx-dot.active span, .mmx-dot:hover span { opacity: 1; }
+/* Header: tidy dropdowns, genre menu, wider search and login button. */
+.mmx-caret { opacity: 0.7; margin-left: 2px; }
+.head-main-nav ul.main-header li { position: relative; }
+.head-main-nav ul.main-header li ul.sub-menu { left: 0; min-width: 190px; padding: 8px 0; border-radius: 0 0 6px 6px; border-top: 2px solid #e50914; opacity: 1; }
+.head-main-nav ul.main-header li ul.sub-menu li { float: none; display: block; width: 100%; }
+.head-main-nav ul.main-header li ul.sub-menu li a { float: none; display: block; padding: 10px 20px; width: auto; white-space: nowrap; }
+.head-main-nav ul.main-header li ul.sub-menu li a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+.head-main-nav ul.main-header li:hover > a { color: #e50914; }
+.head-main-nav ul.main-header li ul.sub-menu.mmx-mega { width: 560px; max-width: none; padding: 16px 18px; max-height: calc(100vh - 90px); overflow-y: auto; }
+.head-main-nav ul.main-header li ul.sub-menu.mmx-mega h4 { color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.head-main-nav ul.main-header li ul.sub-menu.mmx-mega li + li { margin-top: 14px; }
+.mmx-mega-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px 8px; }
+.head-main-nav ul.main-header li ul.sub-menu.mmx-mega li a { padding: 7px 8px; border-radius: 3px; overflow: hidden; text-overflow: ellipsis; }
+.headitems { width: 440px; height: 70px; display: flex; align-items: center; gap: 12px; }
+header.main .hbox .headitems .search { flex: 1; min-width: 0; padding: 0; float: none; width: auto; }
+.mmx-login-btn { flex: none; cursor: pointer; border: 0; background: #e50914; color: #fff; height: 40px; padding: 0 18px; border-radius: 5px; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.mmx-login-btn:hover { background: #ff1f2b; }
+@media (max-width: 1180px) { .headitems { width: 330px; } }
+.mmx-mobile-genres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 6px 20px 10px 40px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.mmx-mobile-menu .mmx-mobile-genres a { border: 0; padding: 8px 0; font-size: 14px; color: rgba(255,255,255,0.7); }
+.mmx-mobile-login { margin: 14px 20px; width: calc(100% - 40px); cursor: pointer; border: 0; background: #e50914; color: #fff; height: 44px; border-radius: 5px; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; }
+/* Browse filters */
+.mmx-filters { float: left; width: 100%; padding: 0 10px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.mmx-filter { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: rgba(255,255,255,0.6); }
+.mmx-filter select { background: #1a1f20; color: #fff; border: 1px solid rgba(255,255,255,0.1); padding: 9px 12px; border-radius: 4px; font-size: 14px; min-width: 130px; }
+.mmx-filter select:disabled { opacity: 0.4; }
+.mmx-filter-clear { height: 38px; }
+.mmx-loading { float: left; width: 100%; margin: 10px 0 20px; opacity: 0.7; }
+/* Floating login window */
+.mmx-login-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.72); backdrop-filter: blur(4px); }
+.mmx-login { position: fixed; z-index: 1001; top: 50%; left: 50%; transform: translate(-50%, -50%); width: calc(100% - 32px); max-width: 400px; max-height: calc(100vh - 32px); overflow-y: auto; background: linear-gradient(180deg, #1b1f21 0%, #0f1213 100%); color: #fff; border: 1px solid rgba(255,255,255,0.08); border-top: 3px solid #e50914; border-radius: 12px; padding: 30px 28px 24px; box-shadow: 0 30px 80px rgba(0,0,0,0.7); font-family: inherit; }
+.mmx-login-close { position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.08); border: 0; color: #fff; width: 32px; height: 32px; border-radius: 999px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.mmx-login-close:hover { background: rgba(255,255,255,0.18); }
+.mmx-login-brand { color: #e50914; font-weight: 800; letter-spacing: 2px; font-size: 14px; margin-bottom: 10px; }
+.mmx-login-title { font-size: 24px; font-weight: 700; margin: 0; color: #fff; }
+.mmx-login-sub { margin: 6px 0 18px; font-size: 14px; color: rgba(255,255,255,0.6); }
+.mmx-login-tabs { display: grid; grid-template-columns: 1fr 1fr; background: rgba(255,255,255,0.06); border-radius: 8px; padding: 4px; margin-bottom: 16px; }
+.mmx-login-tabs button { border: 0; background: none; color: rgba(255,255,255,0.7); height: 36px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.mmx-login-tabs button.on { background: #e50914; color: #fff; }
+.mmx-google { width: 100%; height: 44px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 12px; background: #131314; border: 1px solid #8e918f; color: #e3e3e3; border-radius: 8px; font-size: 14px; line-height: 20px; font-weight: 500; cursor: pointer; }
+.mmx-google:hover { background: #1f1f21; }
+.mmx-login-or { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: rgba(255,255,255,0.45); font-size: 12px; text-transform: uppercase; }
+.mmx-login-or::before, .mmx-login-or::after { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,0.12); }
+.mmx-login form label { display: block; margin-bottom: 12px; }
+.mmx-login form label span { display: block; font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 6px; }
+.mmx-login form input { width: 100%; height: 44px; padding: 0 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: #fff; font-size: 15px; }
+.mmx-login form input:focus { outline: none; border-color: #e50914; }
+.mmx-login-submit { width: 100%; height: 46px; margin-top: 4px; border: 0; border-radius: 8px; background: #e50914; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
+.mmx-login-submit:hover { background: #ff1f2b; }
+.mmx-login-note { margin: 0 0 12px; padding: 10px 12px; background: rgba(229,9,20,0.12); border: 1px solid rgba(229,9,20,0.4); border-radius: 8px; font-size: 13px; }
+.mmx-login-switch { margin: 16px 0 0; text-align: center; font-size: 14px; color: rgba(255,255,255,0.6); }
+.mmx-login-switch button { background: none; border: 0; color: #e50914; font-weight: 600; cursor: pointer; padding: 0; }

@@ -1,10 +1,11 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronUp, Menu, Search, Star, X } from "lucide-react";
+import { ChevronDown, ChevronUp, Menu, Search, Star, User, X } from "lucide-react";
 import themeCss from "../../styles/pages/index.css?raw";
 import extraCss from "../../styles/pages/extra.css?raw";
-import { ENGLISH_GENRES, sidebarQuery } from "../../lib/moviemax.queries";
+import { ENGLISH_GENRES, filtersQuery, sidebarQuery } from "../../lib/moviemax.queries";
+import { LoginModal } from "./LoginModal";
 
 function SearchForm({ className, onDone }: { className?: string; onDone?: () => void }) {
   const navigate = useNavigate();
@@ -52,7 +53,19 @@ function Logo() {
   );
 }
 
-function Header() {
+/** MovieMax's live filter values; the built-in list is used until the page has loaded in the browser. */
+function useFilters() {
+  const { data } = useQuery(filtersQuery);
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const live = ready ? data : undefined;
+  return { genres: live?.genres ?? [...ENGLISH_GENRES], countries: live?.countries ?? [] };
+}
+
+const caret = <ChevronDown size={12} className="mmx-ico mmx-caret" />;
+
+function Header({ onLogin }: { onLogin: () => void }) {
+  const { genres, countries } = useFilters();
   return (
     <header className="main [box-shadow:rgba(0,0,0,0.4)_0px_1px_5px] float-left h-[70px] fixed z-104" id="header">
       <div className="hbox h-[70px] relative">
@@ -65,8 +78,8 @@ function Header() {
               <li>
                 <Link to="/">Home</Link>
               </li>
-              <li className="genres menu-item-has-children">
-                <Link to="/english">English</Link>
+              <li className="menu-item-has-children">
+                <Link to="/english">English {caret}</Link>
                 <ul className="sub-menu [box-shadow:rgba(0,0,0,0.2)_0px_5px_10px_0px] max-w-[200px] absolute top-[70px]">
                   <li>
                     <Link to="/english" search={{ type: "movie" }}>Movies</Link>
@@ -83,7 +96,7 @@ function Header() {
                 </ul>
               </li>
               <li className="menu-item-has-children">
-                <Link to="/luganda">Luganda</Link>
+                <Link to="/luganda">Luganda {caret}</Link>
                 <ul className="sub-menu [box-shadow:rgba(0,0,0,0.2)_0px_5px_10px_0px] max-w-[200px] absolute top-[70px]">
                   <li>
                     <Link to="/luganda" search={{ kind: "movies" }}>Movies</Link>
@@ -93,20 +106,59 @@ function Header() {
                   </li>
                 </ul>
               </li>
+              <li className="menu-item-has-children">
+                <Link to="/english">Genre {caret}</Link>
+                <ul className="sub-menu mmx-mega [box-shadow:rgba(0,0,0,0.2)_0px_5px_10px_0px] absolute top-[70px]">
+                  <li>
+                    <h4>Genres</h4>
+                    <div className="mmx-mega-grid">
+                      {genres.map((g) => (
+                        <Link key={g} to="/english" search={{ genre: g }}>
+                          {g}
+                        </Link>
+                      ))}
+                    </div>
+                  </li>
+                  {countries.length > 0 && (
+                    <li>
+                      <h4>Countries</h4>
+                      <div className="mmx-mega-grid">
+                        {countries.map((c) => (
+                          <Link key={c} to="/english" search={{ country: c }}>
+                            {c}
+                          </Link>
+                        ))}
+                      </div>
+                    </li>
+                  )}
+                  <li>
+                    <h4>Sort</h4>
+                    <div className="mmx-mega-grid">
+                      <Link to="/english" search={{ sort: "Latest" }}>Latest</Link>
+                      <Link to="/english" search={{ sort: "Rating" }}>Top rated</Link>
+                      <Link to="/english">Hottest</Link>
+                    </div>
+                  </li>
+                </ul>
+              </li>
             </ul>
           </div>
         </div>
         <div className="headitems float-right relative">
-          <div className="search float-left" id="advc-menu">
+          <div className="search" id="advc-menu">
             <SearchForm />
           </div>
+          <button type="button" className="mmx-login-btn" onClick={onLogin}>
+            <User size={15} /> Login
+          </button>
         </div>
       </div>
     </header>
   );
 }
 
-function MobileHeader() {
+function MobileHeader({ onLogin }: { onLogin: () => void }) {
+  const { genres } = useFilters();
   const [open, setOpen] = useState<"menu" | "search" | null>(null);
   const close = () => setOpen(null);
   return (
@@ -149,6 +201,24 @@ function MobileHeader() {
           <Link to="/luganda" onClick={close}>Luganda</Link>
           <Link className="sub" to="/luganda" search={{ kind: "movies" }} onClick={close}>Movies</Link>
           <Link className="sub" to="/luganda" search={{ kind: "tv-shows" }} onClick={close}>TV Series</Link>
+          <Link to="/english" onClick={close}>Genre</Link>
+          <div className="mmx-mobile-genres">
+            {genres.map((g) => (
+              <Link key={g} to="/english" search={{ genre: g }} onClick={close}>
+                {g}
+              </Link>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="mmx-mobile-login"
+            onClick={() => {
+              close();
+              onLogin();
+            }}
+          >
+            <User size={16} /> Login
+          </button>
         </nav>
       )}
     </div>
@@ -239,13 +309,15 @@ function Sidebar() {
 }
 
 export function SiteLayout({ children }: { children: ReactNode }) {
+  const [login, setLogin] = useState(false);
   return (
     <>
       <style>{themeCss}</style>
       <style>{extraCss}</style>
       <div id="dt_contenedor">
-        <Header />
-        <MobileHeader />
+        <Header onLogin={() => setLogin(true)} />
+        <MobileHeader onLogin={() => setLogin(true)} />
+        <LoginModal open={login} onOpenChange={setLogin} />
         <div id="contenedor">
           <div className="module float-left min-h-[812px] relative w-full">
             <div className="content right float-left">{children}</div>
