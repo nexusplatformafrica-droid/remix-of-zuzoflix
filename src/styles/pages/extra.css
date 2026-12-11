@@ -97,3 +97,6 @@ header.main .hbox .headitems .search { flex: 1; min-width: 0; padding: 0; float:
 .mmx-login-note { margin: 0 0 12px; padding: 10px 12px; background: rgba(229,9,20,0.12); border: 1px solid rgba(229,9,20,0.4); border-radius: 8px; font-size: 13px; }
 .mmx-login-switch { margin: 16px 0 0; text-align: center; font-size: 14px; color: rgba(255,255,255,0.6); }
 .mmx-login-switch button { background: none; border: 0; color: #e50914; font-weight: 600; cursor: pointer; padding: 0; }
+.head-main-nav ul.main-header li ul.sub-menu.mmx-mega li a::before { content: none; }
+.head-main-nav ul.main-header li ul.sub-menu.mmx-mega { width: 620px; }
+.head-main-nav ul.main-header li ul.sub-menu.mmx-mega li a { white-space: normal; padding: 7px 10px; }
