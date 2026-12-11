@@ -10,89 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as GenreBollywoodHindiRouteImport } from './routes/genre_.bollywood-hindi'
-import { Route as GenreHollywoodEnglishRouteImport } from './routes/genre_.hollywood-english'
-import { Route as GenreOscarWinningMoviesRouteImport } from './routes/genre_.oscar-winning-movies'
-import { Route as GenreTamilRouteImport } from './routes/genre_.tamil'
+import { Route as EnglishRouteImport } from './routes/english'
+import { Route as LugandaRouteImport } from './routes/luganda'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as ApiSubtitleRouteImport } from './routes/api/subtitle'
+import { Route as MovieIdRouteImport } from './routes/movie.$id'
+import { Route as VjKindIdRouteImport } from './routes/vj.$kind.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GenreBollywoodHindiRoute = GenreBollywoodHindiRouteImport.update({
-  id: '/genre_/bollywood-hindi',
-  path: '/genre/bollywood-hindi',
+const EnglishRoute = EnglishRouteImport.update({
+  id: '/english',
+  path: '/english',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GenreHollywoodEnglishRoute = GenreHollywoodEnglishRouteImport.update({
-  id: '/genre_/hollywood-english',
-  path: '/genre/hollywood-english',
+const LugandaRoute = LugandaRouteImport.update({
+  id: '/luganda',
+  path: '/luganda',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GenreOscarWinningMoviesRoute = GenreOscarWinningMoviesRouteImport.update({
-  id: '/genre_/oscar-winning-movies',
-  path: '/genre/oscar-winning-movies',
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GenreTamilRoute = GenreTamilRouteImport.update({
-  id: '/genre_/tamil',
-  path: '/genre/tamil',
+const ApiSubtitleRoute = ApiSubtitleRouteImport.update({
+  id: '/api/subtitle',
+  path: '/api/subtitle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MovieIdRoute = MovieIdRouteImport.update({
+  id: '/movie/$id',
+  path: '/movie/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VjKindIdRoute = VjKindIdRouteImport.update({
+  id: '/vj/$kind/$id',
+  path: '/vj/$kind/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/genre/bollywood-hindi': typeof GenreBollywoodHindiRoute
-  '/genre/hollywood-english': typeof GenreHollywoodEnglishRoute
-  '/genre/oscar-winning-movies': typeof GenreOscarWinningMoviesRoute
-  '/genre/tamil': typeof GenreTamilRoute
+  '/english': typeof EnglishRoute
+  '/luganda': typeof LugandaRoute
+  '/search': typeof SearchRoute
+  '/api/subtitle': typeof ApiSubtitleRoute
+  '/movie/$id': typeof MovieIdRoute
+  '/vj/$kind/$id': typeof VjKindIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/genre/bollywood-hindi': typeof GenreBollywoodHindiRoute
-  '/genre/hollywood-english': typeof GenreHollywoodEnglishRoute
-  '/genre/oscar-winning-movies': typeof GenreOscarWinningMoviesRoute
-  '/genre/tamil': typeof GenreTamilRoute
+  '/english': typeof EnglishRoute
+  '/luganda': typeof LugandaRoute
+  '/search': typeof SearchRoute
+  '/api/subtitle': typeof ApiSubtitleRoute
+  '/movie/$id': typeof MovieIdRoute
+  '/vj/$kind/$id': typeof VjKindIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/genre_/bollywood-hindi': typeof GenreBollywoodHindiRoute
-  '/genre_/hollywood-english': typeof GenreHollywoodEnglishRoute
-  '/genre_/oscar-winning-movies': typeof GenreOscarWinningMoviesRoute
-  '/genre_/tamil': typeof GenreTamilRoute
+  '/english': typeof EnglishRoute
+  '/luganda': typeof LugandaRoute
+  '/search': typeof SearchRoute
+  '/api/subtitle': typeof ApiSubtitleRoute
+  '/movie/$id': typeof MovieIdRoute
+  '/vj/$kind/$id': typeof VjKindIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/genre/bollywood-hindi'
-    | '/genre/hollywood-english'
-    | '/genre/oscar-winning-movies'
-    | '/genre/tamil'
+    | '/english'
+    | '/luganda'
+    | '/search'
+    | '/api/subtitle'
+    | '/movie/$id'
+    | '/vj/$kind/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/genre/bollywood-hindi'
-    | '/genre/hollywood-english'
-    | '/genre/oscar-winning-movies'
-    | '/genre/tamil'
+    | '/english'
+    | '/luganda'
+    | '/search'
+    | '/api/subtitle'
+    | '/movie/$id'
+    | '/vj/$kind/$id'
   id:
     | '__root__'
     | '/'
-    | '/genre_/bollywood-hindi'
-    | '/genre_/hollywood-english'
-    | '/genre_/oscar-winning-movies'
-    | '/genre_/tamil'
+    | '/english'
+    | '/luganda'
+    | '/search'
+    | '/api/subtitle'
+    | '/movie/$id'
+    | '/vj/$kind/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  GenreBollywoodHindiRoute: typeof GenreBollywoodHindiRoute
-  GenreHollywoodEnglishRoute: typeof GenreHollywoodEnglishRoute
-  GenreOscarWinningMoviesRoute: typeof GenreOscarWinningMoviesRoute
-  GenreTamilRoute: typeof GenreTamilRoute
+  EnglishRoute: typeof EnglishRoute
+  LugandaRoute: typeof LugandaRoute
+  SearchRoute: typeof SearchRoute
+  ApiSubtitleRoute: typeof ApiSubtitleRoute
+  MovieIdRoute: typeof MovieIdRoute
+  VjKindIdRoute: typeof VjKindIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -104,32 +130,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/genre_/bollywood-hindi': {
-      id: '/genre_/bollywood-hindi'
-      path: '/genre/bollywood-hindi'
-      fullPath: '/genre/bollywood-hindi'
-      preLoaderRoute: typeof GenreBollywoodHindiRouteImport
+    '/english': {
+      id: '/english'
+      path: '/english'
+      fullPath: '/english'
+      preLoaderRoute: typeof EnglishRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/genre_/hollywood-english': {
-      id: '/genre_/hollywood-english'
-      path: '/genre/hollywood-english'
-      fullPath: '/genre/hollywood-english'
-      preLoaderRoute: typeof GenreHollywoodEnglishRouteImport
+    '/luganda': {
+      id: '/luganda'
+      path: '/luganda'
+      fullPath: '/luganda'
+      preLoaderRoute: typeof LugandaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/genre_/oscar-winning-movies': {
-      id: '/genre_/oscar-winning-movies'
-      path: '/genre/oscar-winning-movies'
-      fullPath: '/genre/oscar-winning-movies'
-      preLoaderRoute: typeof GenreOscarWinningMoviesRouteImport
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/genre_/tamil': {
-      id: '/genre_/tamil'
-      path: '/genre/tamil'
-      fullPath: '/genre/tamil'
-      preLoaderRoute: typeof GenreTamilRouteImport
+    '/api/subtitle': {
+      id: '/api/subtitle'
+      path: '/api/subtitle'
+      fullPath: '/api/subtitle'
+      preLoaderRoute: typeof ApiSubtitleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/movie/$id': {
+      id: '/movie/$id'
+      path: '/movie/$id'
+      fullPath: '/movie/$id'
+      preLoaderRoute: typeof MovieIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vj/$kind/$id': {
+      id: '/vj/$kind/$id'
+      path: '/vj/$kind/$id'
+      fullPath: '/vj/$kind/$id'
+      preLoaderRoute: typeof VjKindIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -137,10 +177,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  GenreBollywoodHindiRoute: GenreBollywoodHindiRoute,
-  GenreHollywoodEnglishRoute: GenreHollywoodEnglishRoute,
-  GenreOscarWinningMoviesRoute: GenreOscarWinningMoviesRoute,
-  GenreTamilRoute: GenreTamilRoute,
+  EnglishRoute: EnglishRoute,
+  LugandaRoute: LugandaRoute,
+  SearchRoute: SearchRoute,
+  ApiSubtitleRoute: ApiSubtitleRoute,
+  MovieIdRoute: MovieIdRoute,
+  VjKindIdRoute: VjKindIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

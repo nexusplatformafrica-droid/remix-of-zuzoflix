@@ -1,3 +1,9 @@
+## Project rules
+
+- MovieMax API calls go only through `src/lib/moviemax.server.ts` (`mmx()`), exposed via server functions in `src/lib/moviemax.functions.ts`; the key is read from `process.env["MOVIEMAX_API_KEY"]`. Why: the key must never reach browser code.
+- Pages render inside `SiteLayout` (`src/components/site/SiteLayout.tsx`), which injects the imported theme CSS (`src/styles/pages/index.css`) plus `extra.css`; new UI reuses the theme's class names. Why: the imported site look lives in that raw stylesheet, not in Tailwind tokens.
+- Query option factories live in `src/lib/moviemax.queries.ts`; loaders `ensureQueryData` them and page components read `Route.useLoaderData()`. Why: the query cache is not dehydrated to the browser, so `useSuspenseQuery` refetches during hydration and mismatches.
+
 <!-- LOVABLE:BEGIN -->
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
