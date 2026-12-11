@@ -15,9 +15,9 @@ export const Route = createFileRoute("/vj/$kind/$id")({
     return context.queryClient.ensureQueryData(lugandaTitleQuery(parseKind(params.kind), params.id));
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "Title — Fojik" }, { name: "robots", content: "noindex" }] };
-    const title = `${loaderData.title}${loaderData.vj ? ` — ${loaderData.vj}` : ""} (Luganda) | Fojik`;
-    const description = (loaderData.description ?? `Watch ${loaderData.title} translated in Luganda on Fojik.`).slice(0, 160);
+    if (!loaderData) return { meta: [{ title: "Title — ZuzoFlix" }, { name: "robots", content: "noindex" }] };
+    const title = `${loaderData.title}${loaderData.vj ? ` — ${loaderData.vj}` : ""} (Luganda) | ZuzoFlix`;
+    const description = (loaderData.description ?? `Watch ${loaderData.title} translated in Luganda on ZuzoFlix.`).slice(0, 160);
     const image = loaderData.backdrop ?? loaderData.poster;
     return {
       meta: [

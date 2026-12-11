@@ -28,10 +28,10 @@ export const Route = createFileRoute("/english")({
     context.queryClient.ensureQueryData(englishQuery({ ...deps, page: Math.min(deps.page, 500) })),
   head: () => ({
     meta: [
-      { title: "English Movies & TV Series — Fojik" },
-      { name: "description", content: "Browse English movies, TV series and anime by type and genre on Fojik." },
-      { property: "og:title", content: "English Movies & TV Series — Fojik" },
-      { property: "og:description", content: "Browse English movies, TV series and anime by type and genre on Fojik." },
+      { title: "English Movies & TV Series — ZuzoFlix" },
+      { name: "description", content: "Browse English movies, TV series and anime by type and genre on ZuzoFlix." },
+      { property: "og:title", content: "English Movies & TV Series — ZuzoFlix" },
+      { property: "og:description", content: "Browse English movies, TV series and anime by type and genre on ZuzoFlix." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

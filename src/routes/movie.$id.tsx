@@ -9,9 +9,9 @@ import { englishSourcesQuery, englishTitleQuery } from "../lib/moviemax.queries"
 export const Route = createFileRoute("/movie/$id")({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(englishTitleQuery(params.id)),
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "Title — Fojik" }, { name: "robots", content: "noindex" }] };
-    const title = `${loaderData.title}${loaderData.year ? ` (${loaderData.year})` : ""} — Watch & Download | Fojik`;
-    const description = (loaderData.description ?? `Watch ${loaderData.title} on Fojik.`).slice(0, 160);
+    if (!loaderData) return { meta: [{ title: "Title — ZuzoFlix" }, { name: "robots", content: "noindex" }] };
+    const title = `${loaderData.title}${loaderData.year ? ` (${loaderData.year})` : ""} — Watch & Download | ZuzoFlix`;
+    const description = (loaderData.description ?? `Watch ${loaderData.title} on ZuzoFlix.`).slice(0, 160);
     const image = loaderData.backdrop ?? loaderData.poster;
     return {
       meta: [

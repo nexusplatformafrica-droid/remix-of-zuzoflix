@@ -19,10 +19,10 @@ export const Route = createFileRoute("/luganda")({
     context.queryClient.ensureQueryData(lugandaQuery({ kind: deps.kind, page: Math.min(deps.page, 1000) })),
   head: () => ({
     meta: [
-      { title: "Luganda Translated Movies & Series (VJ) — Fojik" },
-      { name: "description", content: "Watch Luganda translated movies and TV series from your favourite VJs on Fojik." },
-      { property: "og:title", content: "Luganda Translated Movies & Series (VJ) — Fojik" },
-      { property: "og:description", content: "Watch Luganda translated movies and TV series from your favourite VJs on Fojik." },
+      { title: "Luganda Translated Movies & Series (VJ) — ZuzoFlix" },
+      { name: "description", content: "Watch Luganda translated movies and TV series from your favourite VJs on ZuzoFlix." },
+      { property: "og:title", content: "Luganda Translated Movies & Series (VJ) — ZuzoFlix" },
+      { property: "og:description", content: "Watch Luganda translated movies and TV series from your favourite VJs on ZuzoFlix." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

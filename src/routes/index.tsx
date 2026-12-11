@@ -5,14 +5,14 @@ import { CardCarousel, MovieGrid, TitleLink } from "../components/site/MovieCard
 import { homeQuery } from "../lib/moviemax.queries";
 import type { Card } from "../lib/moviemax.server";
 
-const DESCRIPTION = "Watch and download English movies, TV series and Luganda translated (VJ) films on Fojik.";
+const DESCRIPTION = "Watch and download English movies, TV series and Luganda translated (VJ) films on ZuzoFlix.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Fojik — English & Luganda Movies and TV Series" },
+      { title: "ZuzoFlix — English & Luganda Movies and TV Series" },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: "Fojik — English & Luganda Movies and TV Series" },
+      { property: "og:title", content: "ZuzoFlix — English & Luganda Movies and TV Series" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -15,10 +15,10 @@ export const Route = createFileRoute("/search")({
   loader: ({ context, deps }) => (deps.q ? context.queryClient.ensureQueryData(searchQuery(deps.q)) : null),
   head: () => ({
     meta: [
-      { title: "Search — Fojik" },
-      { name: "description", content: "Search English and Luganda movies and TV series on Fojik." },
-      { property: "og:title", content: "Search — Fojik" },
-      { property: "og:description", content: "Search English and Luganda movies and TV series on Fojik." },
+      { title: "Search — ZuzoFlix" },
+      { name: "description", content: "Search English and Luganda movies and TV series on ZuzoFlix." },
+      { property: "og:title", content: "Search — ZuzoFlix" },
+      { property: "og:description", content: "Search English and Luganda movies and TV series on ZuzoFlix." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
