@@ -109,3 +109,13 @@ export function dedupe(cards: Card[]): Card[] {
     return true;
   });
 }
+
+/**
+ * The API answers with media links under /api/public/v1/media/, which require the key.
+ * The same files are served without a key under /api/public/ (per the MovieMax docs), so
+ * links are rewritten here before they reach the browser and the key stays on the server.
+ */
+export function publicMedia(url: string | null | undefined): string | null {
+  if (!url) return null;
+  return url.replace("/api/public/v1/media/", "/api/public/");
+}

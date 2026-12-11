@@ -3,6 +3,7 @@ import { notFound } from "@tanstack/react-router";
 import { z } from "zod";
 import {
   mmx,
+  publicMedia,
   MmxError,
   englishCard,
   lugandaCard,
@@ -150,12 +151,12 @@ export const getEnglishSources = createServerFn({ method: "GET" })
       .map((s) => ({
         resolution: s.resolution ?? 0,
         size: s.size ?? null,
-        playUrl: s.playUrl as string,
-        downloadUrl: s.downloadUrl ?? null,
+        playUrl: publicMedia(s.playUrl) as string,
+        downloadUrl: publicMedia(s.downloadUrl),
         subtitles: (s.subtitles ?? [])
           .filter((t) => t.url && t.label)
           .slice(0, 40)
-          .map((t) => ({ label: t.label as string, url: t.url as string })),
+          .map((t) => ({ label: t.label as string, url: publicMedia(t.url) as string })),
       }));
   });
 
@@ -181,8 +182,8 @@ export const getLugandaTitle = createServerFn({ method: "GET" })
     return {
       ...lugandaCard(raw),
       description: raw.description ?? null,
-      playUrl: raw.playUrl ?? null,
-      downloadUrl: raw.downloadUrl ?? null,
+      playUrl: publicMedia(raw.playUrl),
+      downloadUrl: publicMedia(raw.downloadUrl),
       seasons: (raw.seasons ?? []).map((s) => ({
         season: s.season,
         title: s.title ?? `Season ${s.season}`,
@@ -191,8 +192,8 @@ export const getLugandaTitle = createServerFn({ method: "GET" })
           .map((e) => ({
             episode: e.episode,
             title: e.title ?? `Episode ${e.episode}`,
-            playUrl: e.playUrl as string,
-            downloadUrl: e.downloadUrl ?? null,
+            playUrl: publicMedia(e.playUrl) as string,
+            downloadUrl: publicMedia(e.downloadUrl),
           })),
       })),
     };
