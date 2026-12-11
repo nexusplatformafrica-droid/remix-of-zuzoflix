@@ -39,8 +39,15 @@ function SearchForm({ className, onDone }: { className?: string; onDone?: () => 
 
 function Logo() {
   return (
-    <Link to="/" className="mmx-logo" aria-label="Fojik home">
-      <b>Fojik</b>.com
+    <Link to="/" className="mmx-logo" aria-label="ZuzoFlix home">
+      <svg viewBox="0 0 44 40" width="26" height="24" aria-hidden="true">
+        <g fill="currentColor" transform="skewX(-12) translate(6 0)">
+          <rect x="2" y="20" width="9" height="16" rx="2" />
+          <rect x="15" y="11" width="9" height="25" rx="2" />
+          <rect x="28" y="3" width="9" height="33" rx="2" />
+        </g>
+      </svg>
+      ZUZOFLIX
     </Link>
   );
 }
@@ -249,14 +256,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <div className="fbox">
             <div className="fcmpbox [box-shadow:rgba(0,0,0,0.7)_0px_10px_25px_-7px] float-left">
               <div className="copy float-left">
-                <p>
-                  <strong>Contact or Report Anything Here </strong>
-                  <strong>
-                    <span style={{ color: "rgb(255, 0, 0)" }}>Email : contact@fojik.site</span>
-                  </strong>
-                </p>
-                <br /> <Link to="/">Fojik.site</Link> does not rip or host any files on its servers. All files or
-                contents are hosted on third party websites.
+                <Link to="/">ZUZOFLIX</Link> — English and Luganda movies and TV series.
               </div>
               <span className="top-page float-right">
                 <a

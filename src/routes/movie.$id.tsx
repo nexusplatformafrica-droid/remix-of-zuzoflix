@@ -4,14 +4,15 @@ import { useQuery } from "@tanstack/react-query";
 import { Download, Play, Star } from "lucide-react";
 import { SiteLayout, RouteError, RouteNotFound } from "../components/site/SiteLayout";
 import { MovieGrid } from "../components/site/MovieCard";
+import { Player } from "../components/site/Player";
 import { englishSourcesQuery, englishTitleQuery } from "../lib/moviemax.queries";
 
 export const Route = createFileRoute("/movie/$id")({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(englishTitleQuery(params.id)),
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "Title — Fojik" }, { name: "robots", content: "noindex" }] };
-    const title = `${loaderData.title}${loaderData.year ? ` (${loaderData.year})` : ""} — Watch & Download | Fojik`;
-    const description = (loaderData.description ?? `Watch ${loaderData.title} on Fojik.`).slice(0, 160);
+    if (!loaderData) return { meta: [{ title: "Title — ZuzoFlix" }, { name: "robots", content: "noindex" }] };
+    const title = `${loaderData.title}${loaderData.year ? ` (${loaderData.year})` : ""} — Watch & Download | ZuzoFlix`;
+    const description = (loaderData.description ?? `Watch ${loaderData.title} on ZuzoFlix.`).slice(0, 160);
     const image = loaderData.backdrop ?? loaderData.poster;
     return {
       meta: [
@@ -42,6 +43,7 @@ function MoviePage() {
   const [episode, setEpisode] = useState(1);
   const [playing, setPlaying] = useState(false);
   const [quality, setQuality] = useState(0);
+  const [subLabel, setSubLabel] = useState("English");
 
   const se = isSeries ? season : 0;
   const ep = isSeries ? episode : 0;
@@ -50,34 +52,38 @@ function MoviePage() {
   const current = list[Math.min(quality, Math.max(0, list.length - 1))];
   const episodesInSeason = data.seasons.find((s) => s.season === season)?.episodes ?? 0;
 
+  const subs = current?.subtitles.filter((t) => t.download) ?? [];
+  const chosenSub = subs.find((t) => t.label === subLabel) ?? subs.find((t) => t.label === "English") ?? subs[0];
+
   return (
     <SiteLayout>
       <div className="mmx-single">
-        <div className="sheader">
-          <div className="poster">{data.poster && <img src={data.poster} alt={data.title} />}</div>
-          <div className="data">
-            <h1>{data.title}</h1>
-            <p>
-              {[data.year, data.kind === "series" ? "TV Series" : "Movie", data.country].filter(Boolean).join(" · ")}
-            </p>
-            {data.rating && (
-              <p>
-                <Star size={13} className="mmx-ico" /> {data.rating}
-              </p>
-            )}
-            {data.genre && (
-              <p>
-                {data.genre.split(" · ").map((g, i) => (
-                  <span key={g}>
-                    {i > 0 && ", "}
-                    <Link to="/english" search={{ genre: g }}>
-                      {g}
-                    </Link>
-                  </span>
-                ))}
-              </p>
-            )}
-          </div>
+        <div className="mmx-player">
+          {!playing && (
+            <button
+              type="button"
+              className="mmx-cover"
+              style={data.backdrop ? { backgroundImage: `url("${data.backdrop}")` } : {}}
+              onClick={() => setPlaying(true)}
+              aria-label={`Play ${data.title}`}
+            >
+              <span>
+                <Play size={20} /> Play{isSeries ? ` S${season} E${episode}` : ""}
+              </span>
+            </button>
+          )}
+          {playing && sources.isPending && <div className="mmx-cover">Loading video…</div>}
+          {playing && !sources.isPending && !current && (
+            <div className="mmx-cover">This title is not available to play yet.</div>
+          )}
+          {playing && current && (
+            <Player
+              src={current.playUrl}
+              title={isSeries ? `${data.title} — S${season} E${episode}` : data.title}
+              poster={data.backdrop}
+              subtitles={current.subtitles}
+            />
+          )}
         </div>
 
         {isSeries && (
@@ -121,32 +127,13 @@ function MoviePage() {
           </div>
         )}
 
-        <div className="mmx-player">
-          {!playing && (
-            <button
-              type="button"
-              className="mmx-cover"
-              style={data.backdrop ? { backgroundImage: `url("${data.backdrop}")` } : {}}
-              onClick={() => setPlaying(true)}
-              aria-label={`Play ${data.title}`}
-            >
-              <span>
-                <Play size={20} /> Play{isSeries ? ` S${season} E${episode}` : ""}
-              </span>
+        {!playing && (
+          <div className="mmx-btns">
+            <button type="button" className="mmx-btn" onClick={() => setPlaying(true)}>
+              <Download size={15} /> Show download &amp; subtitle links
             </button>
-          )}
-          {playing && sources.isPending && <div className="mmx-cover">Loading video…</div>}
-          {playing && !sources.isPending && !current && (
-            <div className="mmx-cover">This title is not available to play yet.</div>
-          )}
-          {playing && current && (
-            <video key={current.playUrl} controls autoPlay playsInline crossOrigin="anonymous" src={current.playUrl}>
-              {current.subtitles.map((t) => (
-                <track key={t.url} kind="subtitles" label={t.label} src={t.url} default={t.label === "English"} />
-              ))}
-            </video>
-          )}
-        </div>
+          </div>
+        )}
 
         {playing && list.length > 0 && (
           <div className="mmx-block" style={{ padding: 0 }}>
@@ -174,8 +161,56 @@ function MoviePage() {
                   </a>
                 ))}
             </div>
+            {chosenSub?.download && (
+              <>
+                <h2>Download subtitle</h2>
+                <div className="mmx-subs">
+                  <select
+                    aria-label="Subtitle language"
+                    value={chosenSub.label}
+                    onChange={(e) => setSubLabel(e.target.value)}
+                  >
+                    {subs.map((t) => (
+                      <option key={t.url} value={t.label}>
+                        {t.label}
+                      </option>
+                    ))}
+                  </select>
+                  <a className="mmx-btn" href={chosenSub.download}>
+                    <Download size={15} /> Download subtitle (.srt)
+                  </a>
+                </div>
+              </>
+            )}
           </div>
         )}
+
+        <div className="sheader">
+          <div className="poster">{data.poster && <img src={data.poster} alt={data.title} />}</div>
+          <div className="data">
+            <h1>{data.title}</h1>
+            <p>
+              {[data.year, data.kind === "series" ? "TV Series" : "Movie", data.country].filter(Boolean).join(" · ")}
+            </p>
+            {data.rating && (
+              <p>
+                <Star size={13} className="mmx-ico" /> {data.rating}
+              </p>
+            )}
+            {data.genre && (
+              <p>
+                {data.genre.split(" · ").map((g, i) => (
+                  <span key={g}>
+                    {i > 0 && ", "}
+                    <Link to="/english" search={{ genre: g }}>
+                      {g}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+            )}
+          </div>
+        </div>
 
         {data.description && (
           <div className="mmx-block" style={{ padding: 0 }}>

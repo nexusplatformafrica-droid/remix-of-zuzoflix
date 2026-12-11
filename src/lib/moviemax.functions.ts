@@ -130,7 +130,7 @@ type RawSource = {
   promo?: boolean;
   playUrl?: string | null;
   downloadUrl?: string | null;
-  subtitles?: { label?: string; url?: string }[];
+  subtitles?: { label?: string; url?: string; srtDownloadUrl?: string }[];
 };
 
 export const getEnglishSources = createServerFn({ method: "GET" })
@@ -160,6 +160,7 @@ export const getEnglishSources = createServerFn({ method: "GET" })
             label: t.label as string,
             // Relayed through /api/subtitle so the browser may load it as a <track>.
             url: `/api/subtitle?u=${encodeURIComponent(publicMedia(t.url) as string)}`,
+            download: publicMedia(t.srtDownloadUrl),
           })),
       }));
   });

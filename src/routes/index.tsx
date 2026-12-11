@@ -1,18 +1,19 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout, RouteError, RouteNotFound } from "../components/site/SiteLayout";
 import { CardCarousel, MovieGrid, TitleLink } from "../components/site/MovieCard";
 import { homeQuery } from "../lib/moviemax.queries";
 import type { Card } from "../lib/moviemax.server";
 
-const DESCRIPTION = "Watch and download English movies, TV series and Luganda translated (VJ) films on Fojik.";
+const DESCRIPTION = "Watch and download English movies, TV series and Luganda translated (VJ) films on ZuzoFlix.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Fojik — English & Luganda Movies and TV Series" },
+      { title: "ZuzoFlix — English & Luganda Movies and TV Series" },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: "Fojik — English & Luganda Movies and TV Series" },
+      { property: "og:title", content: "ZuzoFlix — English & Luganda Movies and TV Series" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -28,19 +29,53 @@ export const Route = createFileRoute("/")({
 function HeroSlider({ cards }: { cards: Card[] }) {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const pages = Math.ceil(cards.length / 2);
+  const [perView, setPerView] = useState(2);
+  const [playing, setPlaying] = useState(false);
+  const positions = Math.max(1, cards.length - perView + 1);
+
+  const slideWidth = () => {
+    const first = track.current?.firstElementChild;
+    return first instanceof HTMLElement ? first.offsetWidth : 0;
+  };
   const go = (i: number) => {
     const el = track.current;
-    if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+    if (el) el.scrollTo({ left: i * slideWidth(), behavior: "smooth" });
   };
+
+  // Decided after mount: the server cannot know the screen width or the visitor's motion setting.
+  useEffect(() => {
+    const measure = () => {
+      const el = track.current;
+      const w = slideWidth();
+      if (el && w > 0) setPerView(Math.max(1, Math.round(el.clientWidth / w)));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+
+  // Slides one title at a time, like the original site, and wraps back to the start.
+  useEffect(() => {
+    if (!playing || positions < 2) return;
+    const id = setInterval(() => {
+      const el = track.current;
+      const w = slideWidth();
+      if (!el || w === 0) return;
+      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+      el.scrollTo({ left: atEnd ? 0 : el.scrollLeft + w, behavior: "smooth" });
+    }, 4000);
+    return () => clearInterval(id);
+  }, [playing, positions]);
+
   return (
     <div className="slider float-left relative w-full" style={{ display: "block" }} id="slider-movies-tvshows">
       <div
         className="mmx-track"
         ref={track}
-        onScroll={(e) => {
-          const el = e.currentTarget;
-          setActive(Math.round(el.scrollLeft / Math.max(1, el.clientWidth)));
+        onScroll={() => {
+          const w = slideWidth();
+          if (w > 0 && track.current) setActive(Math.round(track.current.scrollLeft / w));
         }}
       >
         {cards.map((c, i) => (
@@ -69,11 +104,11 @@ function HeroSlider({ cards }: { cards: Card[] }) {
           </div>
         ))}
       </div>
-      <div className="owl-controls clickable text-center select-none">
+      <div className="mmx-dots">
         <div>
-          {Array.from({ length: pages }, (_, i) => (
+          {Array.from({ length: positions }, (_, i) => (
             <div
-              className={`owl-page inline-block${i === Math.min(active, pages - 1) ? " active" : ""}`}
+              className={`mmx-dot${i === Math.min(active, positions - 1) ? " active" : ""}`}
               key={i}
               role="button"
               aria-label={`Show slide ${i + 1}`}
@@ -82,6 +117,11 @@ function HeroSlider({ cards }: { cards: Card[] }) {
               <span />
             </div>
           ))}
+          {positions > 1 && (
+            <button type="button" className="mmx-slider-toggle" onClick={() => setPlaying((v) => !v)}>
+              {playing ? <Pause size={14} aria-label="Pause slides" /> : <Play size={14} aria-label="Play slides" />}
+            </button>
+          )}
         </div>
       </div>
     </div>

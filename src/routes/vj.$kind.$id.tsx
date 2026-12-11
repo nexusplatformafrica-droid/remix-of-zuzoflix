@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { Download, Play } from "lucide-react";
 import { SiteLayout, RouteError, RouteNotFound } from "../components/site/SiteLayout";
+import { Player } from "../components/site/Player";
 import { lugandaTitleQuery } from "../lib/moviemax.queries";
 
 function parseKind(kind: string): "movies" | "tv-shows" {
@@ -15,9 +16,9 @@ export const Route = createFileRoute("/vj/$kind/$id")({
     return context.queryClient.ensureQueryData(lugandaTitleQuery(parseKind(params.kind), params.id));
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "Title — Fojik" }, { name: "robots", content: "noindex" }] };
-    const title = `${loaderData.title}${loaderData.vj ? ` — ${loaderData.vj}` : ""} (Luganda) | Fojik`;
-    const description = (loaderData.description ?? `Watch ${loaderData.title} translated in Luganda on Fojik.`).slice(0, 160);
+    if (!loaderData) return { meta: [{ title: "Title — ZuzoFlix" }, { name: "robots", content: "noindex" }] };
+    const title = `${loaderData.title}${loaderData.vj ? ` — ${loaderData.vj}` : ""} (Luganda) | ZuzoFlix`;
+    const description = (loaderData.description ?? `Watch ${loaderData.title} translated in Luganda on ZuzoFlix.`).slice(0, 160);
     const image = loaderData.backdrop ?? loaderData.poster;
     return {
       meta: [
@@ -58,14 +59,28 @@ function LugandaTitlePage() {
   return (
     <SiteLayout>
       <div className="mmx-single">
-        <div className="sheader">
-          <div className="poster">{data.poster && <img src={data.poster} alt={data.title} />}</div>
-          <div className="data">
-            <h1>{data.title}</h1>
-            <p>{[data.year, isSeries ? "TV Series" : "Movie", "Luganda"].filter(Boolean).join(" · ")}</p>
-            {data.vj && <p>Translated by {data.vj}</p>}
-            {data.genre && <p>{data.genre}</p>}
-          </div>
+        <div className="mmx-player">
+          {!playUrl && <div className="mmx-cover">This title is not available to play yet.</div>}
+          {playUrl && !playing && (
+            <button
+              type="button"
+              className="mmx-cover"
+              style={cover ? { backgroundImage: `url("${cover}")` } : {}}
+              onClick={() => setPlaying(true)}
+              aria-label={`Play ${data.title}`}
+            >
+              <span>
+                <Play size={20} /> Play{isSeries ? ` S${seasonNo} E${episodeNo}` : ""}
+              </span>
+            </button>
+          )}
+          {playUrl && playing && (
+            <Player
+              src={playUrl}
+              title={isSeries ? `${data.title} — S${seasonNo} E${episodeNo}` : data.title}
+              poster={cover}
+            />
+          )}
         </div>
 
         {isSeries && (
@@ -107,24 +122,6 @@ function LugandaTitlePage() {
           </div>
         )}
 
-        <div className="mmx-player">
-          {!playUrl && <div className="mmx-cover">This title is not available to play yet.</div>}
-          {playUrl && !playing && (
-            <button
-              type="button"
-              className="mmx-cover"
-              style={cover ? { backgroundImage: `url("${cover}")` } : {}}
-              onClick={() => setPlaying(true)}
-              aria-label={`Play ${data.title}`}
-            >
-              <span>
-                <Play size={20} /> Play{isSeries ? ` S${seasonNo} E${episodeNo}` : ""}
-              </span>
-            </button>
-          )}
-          {playUrl && playing && <video key={playUrl} controls autoPlay playsInline src={playUrl} />}
-        </div>
-
         {downloadUrl && (
           <div className="mmx-btns">
             <a className="mmx-btn" href={downloadUrl}>
@@ -132,6 +129,16 @@ function LugandaTitlePage() {
             </a>
           </div>
         )}
+
+        <div className="sheader">
+          <div className="poster">{data.poster && <img src={data.poster} alt={data.title} />}</div>
+          <div className="data">
+            <h1>{data.title}</h1>
+            <p>{[data.year, isSeries ? "TV Series" : "Movie", "Luganda"].filter(Boolean).join(" · ")}</p>
+            {data.vj && <p>Translated by {data.vj}</p>}
+            {data.genre && <p>{data.genre}</p>}
+          </div>
+        </div>
 
         {data.description && (
           <div className="mmx-block" style={{ padding: 0 }}>
