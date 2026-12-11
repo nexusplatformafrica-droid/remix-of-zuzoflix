@@ -10,33 +10,91 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EnglishRouteImport } from './routes/english'
+import { Route as LugandaRouteImport } from './routes/luganda'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as MovieIdRouteImport } from './routes/movie.$id'
+import { Route as VjKindIdRouteImport } from './routes/vj.$kind.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnglishRoute = EnglishRouteImport.update({
+  id: '/english',
+  path: '/english',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LugandaRoute = LugandaRouteImport.update({
+  id: '/luganda',
+  path: '/luganda',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MovieIdRoute = MovieIdRouteImport.update({
+  id: '/movie/$id',
+  path: '/movie/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VjKindIdRoute = VjKindIdRouteImport.update({
+  id: '/vj/$kind/$id',
+  path: '/vj/$kind/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/english': typeof EnglishRoute
+  '/luganda': typeof LugandaRoute
+  '/search': typeof SearchRoute
+  '/movie/$id': typeof MovieIdRoute
+  '/vj/$kind/$id': typeof VjKindIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/english': typeof EnglishRoute
+  '/luganda': typeof LugandaRoute
+  '/search': typeof SearchRoute
+  '/movie/$id': typeof MovieIdRoute
+  '/vj/$kind/$id': typeof VjKindIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/english': typeof EnglishRoute
+  '/luganda': typeof LugandaRoute
+  '/search': typeof SearchRoute
+  '/movie/$id': typeof MovieIdRoute
+  '/vj/$kind/$id': typeof VjKindIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/english' | '/luganda' | '/search' | '/movie/$id' | '/vj/$kind/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/english' | '/luganda' | '/search' | '/movie/$id' | '/vj/$kind/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/english'
+    | '/luganda'
+    | '/search'
+    | '/movie/$id'
+    | '/vj/$kind/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EnglishRoute: typeof EnglishRoute
+  LugandaRoute: typeof LugandaRoute
+  SearchRoute: typeof SearchRoute
+  MovieIdRoute: typeof MovieIdRoute
+  VjKindIdRoute: typeof VjKindIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +106,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/english': {
+      id: '/english'
+      path: '/english'
+      fullPath: '/english'
+      preLoaderRoute: typeof EnglishRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/luganda': {
+      id: '/luganda'
+      path: '/luganda'
+      fullPath: '/luganda'
+      preLoaderRoute: typeof LugandaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/movie/$id': {
+      id: '/movie/$id'
+      path: '/movie/$id'
+      fullPath: '/movie/$id'
+      preLoaderRoute: typeof MovieIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vj/$kind/$id': {
+      id: '/vj/$kind/$id'
+      path: '/vj/$kind/$id'
+      fullPath: '/vj/$kind/$id'
+      preLoaderRoute: typeof VjKindIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EnglishRoute: EnglishRoute,
+  LugandaRoute: LugandaRoute,
+  SearchRoute: SearchRoute,
+  MovieIdRoute: MovieIdRoute,
+  VjKindIdRoute: VjKindIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
