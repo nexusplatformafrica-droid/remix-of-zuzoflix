@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "ZuzoFlix — English & Luganda Movies",
+  "short_name": "ZuzoFlix",
+  "description": "Watch English movies, TV series and Luganda translated films on ZuzoFlix.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0f10",
+  "theme_color": "#0b0f10",
+  "categories": ["entertainment", "movies"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

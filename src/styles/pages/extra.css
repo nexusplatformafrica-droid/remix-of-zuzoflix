@@ -135,3 +135,50 @@ header.main .hbox .headitems .search { flex: 1; min-width: 0; padding: 0; float:
 .mmx-login-submit { border-radius: 999px; font-weight: 600; transition: background-color 0.2s; }
 .mmx-login-note { border-radius: 12px; background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); }
 @media (prefers-reduced-motion: reduce) { .mmx-login, .mmx-login-overlay { animation: none; } }
+/* Phone navigation and the native PWA install action. */
+.mmx-bottom-nav { display: none; }
+@media (max-width: 768px) {
+  body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  .mmx-bottom-nav {
+    position: fixed;
+    z-index: 110;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-height: 64px;
+    padding: 5px 4px max(6px, env(safe-area-inset-bottom));
+    background: rgba(11,15,16,0.97);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 -8px 30px rgba(0,0,0,0.35);
+    backdrop-filter: blur(16px);
+  }
+  .mmx-bottom-nav a, .mmx-bottom-nav button {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px 1px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: rgba(255,255,255,0.62);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 14px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .mmx-bottom-nav a::before, .mmx-bottom-nav button::before { content: none; }
+  .mmx-bottom-nav a.active, .mmx-bottom-nav a[data-status="active"] { color: #e50914; background: rgba(229,9,20,0.08); }
+  .mmx-bottom-nav .mmx-install-app { color: #fff; }
+  .mmx-bottom-nav .mmx-install-app svg { color: #e50914; }
+  .mmx-bottom-nav .mmx-install-app:disabled { cursor: default; opacity: 0.65; }
+}

@@ -138,19 +138,6 @@ function Index() {
       {empty && <div className="mmx-note">Movies could not be loaded right now. Please refresh in a moment.</div>}
       {data.hero.length > 0 && <HeroSlider cards={data.hero} />}
       {data.featured.length > 0 && <CardCarousel title="Featured" cards={data.featured} />}
-      {data.movies.length > 0 && (
-        <>
-          <header>
-            <h2>English Movies</h2>
-            <span>
-              <Link className="see-all" to="/english" search={{ type: "movie" }}>
-                See all
-              </Link>
-            </span>
-          </header>
-          <MovieGrid cards={data.movies} />
-        </>
-      )}
       {data.luganda.length > 0 && (
         <>
           <header>
@@ -162,6 +149,19 @@ function Index() {
             </span>
           </header>
           <MovieGrid cards={data.luganda} />
+        </>
+      )}
+      {data.movies.length > 0 && (
+        <>
+          <header>
+            <h2>English Movies</h2>
+            <span>
+              <Link className="see-all" to="/english" search={{ type: "movie" }}>
+                See all
+              </Link>
+            </span>
+          </header>
+          <MovieGrid cards={data.movies} />
         </>
       )}
       {data.series.length > 0 && (

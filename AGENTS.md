@@ -37,3 +37,4 @@ use the editor.
 <!-- LOVABLE:END -->
 - Login UI is `src/components/site/LoginModal.tsx`, opened from `SiteLayout`; its submit/Google handlers are unwired placeholders. Why: the owner will bring their own database; Lovable Cloud (`src/integrations/supabase/*`) is enabled but must stay unused.
 - English browse filter values come from `getFilters` (`/moviebox/genres`) via `filtersQuery`; layout code reads them only after mount. Why: values must track MovieMax without a hydration mismatch.
+- App installation is manifest-only and triggered by the browser's `beforeinstallprompt`; do not add an app-shell service worker or offline caching without an explicit offline request. Why: the owner wants a direct native install action, not installation instructions or offline behavior.

@@ -6,6 +6,7 @@ import themeCss from "../../styles/pages/index.css?raw";
 import extraCss from "../../styles/pages/extra.css?raw";
 import { ENGLISH_GENRES, filtersQuery, sidebarQuery } from "../../lib/moviemax.queries";
 import { LoginModal } from "./LoginModal";
+import { MobileBottomNav } from "./MobileBottomNav";
 
 function SearchForm({ className, onDone }: { className?: string; onDone?: () => void }) {
   const navigate = useNavigate();
@@ -343,6 +344,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             </div>
           </div>
         </footer>
+        <MobileBottomNav />
       </div>
     </>
   );
