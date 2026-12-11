@@ -10,33 +10,89 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as GenreBollywoodHindiRouteImport } from './routes/genre_.bollywood-hindi'
+import { Route as GenreHollywoodEnglishRouteImport } from './routes/genre_.hollywood-english'
+import { Route as GenreOscarWinningMoviesRouteImport } from './routes/genre_.oscar-winning-movies'
+import { Route as GenreTamilRouteImport } from './routes/genre_.tamil'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GenreBollywoodHindiRoute = GenreBollywoodHindiRouteImport.update({
+  id: '/genre_/bollywood-hindi',
+  path: '/genre/bollywood-hindi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GenreHollywoodEnglishRoute = GenreHollywoodEnglishRouteImport.update({
+  id: '/genre_/hollywood-english',
+  path: '/genre/hollywood-english',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GenreOscarWinningMoviesRoute = GenreOscarWinningMoviesRouteImport.update({
+  id: '/genre_/oscar-winning-movies',
+  path: '/genre/oscar-winning-movies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GenreTamilRoute = GenreTamilRouteImport.update({
+  id: '/genre_/tamil',
+  path: '/genre/tamil',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/genre/bollywood-hindi': typeof GenreBollywoodHindiRoute
+  '/genre/hollywood-english': typeof GenreHollywoodEnglishRoute
+  '/genre/oscar-winning-movies': typeof GenreOscarWinningMoviesRoute
+  '/genre/tamil': typeof GenreTamilRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/genre/bollywood-hindi': typeof GenreBollywoodHindiRoute
+  '/genre/hollywood-english': typeof GenreHollywoodEnglishRoute
+  '/genre/oscar-winning-movies': typeof GenreOscarWinningMoviesRoute
+  '/genre/tamil': typeof GenreTamilRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/genre_/bollywood-hindi': typeof GenreBollywoodHindiRoute
+  '/genre_/hollywood-english': typeof GenreHollywoodEnglishRoute
+  '/genre_/oscar-winning-movies': typeof GenreOscarWinningMoviesRoute
+  '/genre_/tamil': typeof GenreTamilRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/genre/bollywood-hindi'
+    | '/genre/hollywood-english'
+    | '/genre/oscar-winning-movies'
+    | '/genre/tamil'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/genre/bollywood-hindi'
+    | '/genre/hollywood-english'
+    | '/genre/oscar-winning-movies'
+    | '/genre/tamil'
+  id:
+    | '__root__'
+    | '/'
+    | '/genre_/bollywood-hindi'
+    | '/genre_/hollywood-english'
+    | '/genre_/oscar-winning-movies'
+    | '/genre_/tamil'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  GenreBollywoodHindiRoute: typeof GenreBollywoodHindiRoute
+  GenreHollywoodEnglishRoute: typeof GenreHollywoodEnglishRoute
+  GenreOscarWinningMoviesRoute: typeof GenreOscarWinningMoviesRoute
+  GenreTamilRoute: typeof GenreTamilRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +104,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/genre_/bollywood-hindi': {
+      id: '/genre_/bollywood-hindi'
+      path: '/genre/bollywood-hindi'
+      fullPath: '/genre/bollywood-hindi'
+      preLoaderRoute: typeof GenreBollywoodHindiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/genre_/hollywood-english': {
+      id: '/genre_/hollywood-english'
+      path: '/genre/hollywood-english'
+      fullPath: '/genre/hollywood-english'
+      preLoaderRoute: typeof GenreHollywoodEnglishRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/genre_/oscar-winning-movies': {
+      id: '/genre_/oscar-winning-movies'
+      path: '/genre/oscar-winning-movies'
+      fullPath: '/genre/oscar-winning-movies'
+      preLoaderRoute: typeof GenreOscarWinningMoviesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/genre_/tamil': {
+      id: '/genre_/tamil'
+      path: '/genre/tamil'
+      fullPath: '/genre/tamil'
+      preLoaderRoute: typeof GenreTamilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  GenreBollywoodHindiRoute: GenreBollywoodHindiRoute,
+  GenreHollywoodEnglishRoute: GenreHollywoodEnglishRoute,
+  GenreOscarWinningMoviesRoute: GenreOscarWinningMoviesRoute,
+  GenreTamilRoute: GenreTamilRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
