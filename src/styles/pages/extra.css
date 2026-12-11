@@ -101,3 +101,37 @@ header.main .hbox .headitems .search { flex: 1; min-width: 0; padding: 0; float:
 .head-main-nav ul.main-header li ul.sub-menu.mmx-mega { width: 620px; }
 .head-main-nav ul.main-header li ul.sub-menu.mmx-mega li a { white-space: normal; padding: 7px 10px; }
 .head-main-nav ul.main-header li ul.sub-menu li a::before { content: none; }
+/* Sidebar "Latest Luganda": show the whole poster, not a cropped strip. */
+.w_item_b.mmx-side-item { height: 110px; background: rgba(255,255,255,0.03); border-radius: 6px; overflow: hidden; }
+.w_item_b.mmx-side-item .image { width: 74px; height: 110px; background: #1a1f20; }
+.w_item_b.mmx-side-item .image img { position: static; display: block; width: 74px; height: 110px; margin: 0; object-fit: cover; }
+.w_item_b.mmx-side-item .data { margin-left: 74px; width: calc(100% - 74px); padding: 14px 12px; }
+/* Filter dropdowns in the site's style */
+.mmx-filters { gap: 12px; padding: 4px 10px 20px; }
+.mmx-filter span { text-transform: uppercase; letter-spacing: 1px; font-size: 11px; color: rgba(255,255,255,0.5); padding-left: 4px; }
+.mmx-filter select { appearance: none; color-scheme: dark; font-family: inherit; cursor: pointer; height: 40px; min-width: 150px; padding: 0 38px 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #fff; font-size: 14px; background: rgba(255,255,255,0.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23e50914' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center; transition: border-color 0.2s, background-color 0.2s; }
+.mmx-filter select:hover { border-color: rgba(229,9,20,0.6); background-color: rgba(255,255,255,0.1); }
+.mmx-filter select:focus { outline: none; border-color: #e50914; }
+.mmx-filter select option { background: #14181a; color: #fff; }
+.mmx-filter-clear { height: 40px; border-radius: 999px; padding: 0 18px; }
+@media (max-width: 600px) { .mmx-filter { flex: 1 1 calc(50% - 6px); } .mmx-filter select { min-width: 0; width: 100%; } }
+/* Softer login window in the site's style */
+@keyframes mmx-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mmx-pop { from { opacity: 0; transform: translate(-50%, -46%) scale(0.96); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+.mmx-login-overlay { background: rgba(5,8,9,0.6); backdrop-filter: blur(8px); animation: mmx-fade 0.25s ease-out; }
+.mmx-login { background: #14181a; border: 1px solid rgba(255,255,255,0.06); border-radius: 18px; padding: 34px 30px 26px; box-shadow: 0 24px 70px rgba(0,0,0,0.55); font-family: Roboto, sans-serif; font-size: 14px; line-height: 1.4; animation: mmx-pop 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.mmx-login button, .mmx-login input { font-family: inherit; }
+.mmx-login-brand { font-family: Gudea, Roboto, sans-serif; font-size: 18px; letter-spacing: 1px; font-weight: 700; margin-bottom: 14px; }
+.mmx-login-title { font-family: Gudea, Roboto, sans-serif; font-size: 22px; font-weight: 500; }
+.mmx-login-close { background: none; color: rgba(255,255,255,0.5); }
+.mmx-login-close:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.mmx-login-tabs { background: rgba(255,255,255,0.05); border-radius: 999px; }
+.mmx-login-tabs button { border-radius: 999px; font-weight: 500; transition: background-color 0.2s, color 0.2s; }
+.mmx-login-tabs button.on { background: rgba(229,9,20,0.9); }
+.mmx-google { border-radius: 999px; transition: background-color 0.2s; }
+.mmx-login form input { border-radius: 12px; background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.08); transition: border-color 0.2s, background-color 0.2s; }
+.mmx-login form input::placeholder { color: rgba(255,255,255,0.3); }
+.mmx-login form input:focus { border-color: rgba(229,9,20,0.8); background: rgba(255,255,255,0.08); }
+.mmx-login-submit { border-radius: 999px; font-weight: 600; transition: background-color 0.2s; }
+.mmx-login-note { border-radius: 12px; background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); }
+@media (prefers-reduced-motion: reduce) { .mmx-login, .mmx-login-overlay { animation: none; } }

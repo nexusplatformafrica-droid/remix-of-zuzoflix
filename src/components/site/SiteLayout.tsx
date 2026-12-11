@@ -264,13 +264,13 @@ function Sidebar() {
             <h2 className="widget-title block float-left overflow-hidden relative">Latest Luganda</h2>
             <div className="dtw_content">
               {latest.map((c) => (
-                <article className="w_item_b float-left h-[90px] relative" key={c.id}>
+                <article className="w_item_b mmx-side-item float-left relative" key={c.id}>
                   <Link
                     to="/vj/$kind/$id"
                     params={{ kind: c.kind === "series" ? "tv-shows" : "movies", id: c.id }}
                   >
-                    <div className="image h-[90px] left-0 overflow-hidden absolute top-0">
-                      {c.poster && <img src={c.poster} alt={c.title} loading="lazy" />}
+                    <div className="image left-0 overflow-hidden absolute top-0">
+                      {c.poster && <img src={c.poster} alt={c.title} width={74} height={110} referrerPolicy="no-referrer" />}
                     </div>
                     <div className="data float-left">
                       <h3>{c.title}</h3>
