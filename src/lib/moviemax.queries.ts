@@ -2,6 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 import {
   getHome,
   getSidebar,
+  getFilters,
   browseEnglish,
   listLuganda,
   getEnglishTitle,
@@ -26,9 +27,17 @@ export const sidebarQuery = queryOptions({
   staleTime: FIVE_MIN,
 });
 
-export const englishQuery = (p: { type: string; genre: string; page: number }) =>
+export const filtersQuery = queryOptions({
+  queryKey: ["filters"],
+  queryFn: () => getFilters(),
+  staleTime: 12 * FIVE_MIN,
+});
+
+export type EnglishBrowse = { type: string; genre: string; country: string; year: string; sort: string; page: number };
+
+export const englishQuery = (p: EnglishBrowse) =>
   queryOptions({
-    queryKey: ["english", p.type, p.genre, p.page],
+    queryKey: ["english", p.type, p.genre, p.country, p.year, p.sort, p.page],
     queryFn: () => browseEnglish({ data: p }),
     staleTime: FIVE_MIN,
   });

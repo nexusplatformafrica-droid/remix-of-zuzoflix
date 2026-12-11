@@ -35,3 +35,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+- Login UI is `src/components/site/LoginModal.tsx`, opened from `SiteLayout`; its submit/Google handlers are unwired placeholders. Why: the owner will bring their own database; Lovable Cloud (`src/integrations/supabase/*`) is enabled but must stay unused.
+- English browse filter values come from `getFilters` (`/moviebox/genres`) via `filtersQuery`; layout code reads them only after mount. Why: values must track MovieMax without a hydration mismatch.

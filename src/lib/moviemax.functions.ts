@@ -56,12 +56,35 @@ export const getSidebar = createServerFn({ method: "GET" }).handler(async () => 
   return { latest: (list.items ?? []).map(lugandaCard) };
 });
 
+const FALLBACK_GENRES = [
+  "Action", "Adventure", "Animation", "Biography", "Comedy", "Crime", "Documentary", "Drama", "Family",
+  "Fantasy", "History", "Horror", "Music", "Musical", "Mystery", "Romance", "Sci-Fi", "Sport", "Thriller",
+  "War", "Western",
+];
+const SORTS = ["ForYou", "Hottest", "Latest", "Rating"];
+
+type RawFilters = { genres?: string[]; countries?: string[]; sorts?: string[]; years?: string[] };
+
+/** The filter values MovieMax offers for English browsing. */
+export const getFilters = createServerFn({ method: "GET" }).handler(async () => {
+  const raw = await safe(mmx<RawFilters>("/moviebox/genres"), {});
+  return {
+    genres: raw.genres?.length ? raw.genres : FALLBACK_GENRES,
+    countries: raw.countries ?? [],
+    years: raw.years ?? [],
+    sorts: raw.sorts?.length ? raw.sorts : SORTS,
+  };
+});
+
 export const browseEnglish = createServerFn({ method: "GET" })
   .inputValidator((d) =>
     z
       .object({
         type: z.string().max(20),
         genre: z.string().max(40),
+        country: z.string().max(40),
+        year: z.string().regex(/^([0-9]{4})?$/),
+        sort: z.string().max(20),
         page: z.number().int().min(1).max(500),
       })
       .parse(d),
@@ -71,9 +94,15 @@ export const browseEnglish = createServerFn({ method: "GET" })
       const list = await mmx<RawCatalog[]>("/moviebox/trending");
       return { items: dedupe(list.map(englishCard)), hasMore: false };
     }
-    const params = new URLSearchParams({ sort: "Hottest", page: String(data.page), per_page: String(PER_PAGE) });
+    const params = new URLSearchParams({
+      sort: SORTS.includes(data.sort) ? data.sort : "Hottest",
+      page: String(data.page),
+      per_page: String(PER_PAGE),
+    });
     if (["movie", "series", "anime"].includes(data.type)) params.set("type", data.type);
     if (data.genre) params.set("genre", data.genre);
+    if (data.country) params.set("country", data.country);
+    if (data.year) params.set("year", data.year);
     const res = await mmx<RawBrowse>(`/moviebox/browse?${params.toString()}`);
     const items = dedupe((res.items ?? []).map(englishCard));
     return { items, hasMore: (res.items ?? []).length >= PER_PAGE };
