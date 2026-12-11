@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import capturedCSS from "../styles/site.css?raw";
+import capturedCSS from "../styles/pages/index.css?raw";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: "Fojik.com | Fojik.site | Fojik Movie Download - এমএলডব্লিউবিডি | MLWBD.App | Download HEVC 480p 720p 1080p Dual Audio Hindi Dubbed Movies | Movie Lovers World | MLWBD.me | MLWBD.com | এমএলডব্লিউবিডি" }] }),
