@@ -104,11 +104,11 @@ function HeroSlider({ cards }: { cards: Card[] }) {
           </div>
         ))}
       </div>
-      <div className="owl-controls clickable text-center select-none">
+      <div className="mmx-dots">
         <div>
           {Array.from({ length: positions }, (_, i) => (
             <div
-              className={`owl-page inline-block${i === Math.min(active, positions - 1) ? " active" : ""}`}
+              className={`mmx-dot${i === Math.min(active, positions - 1) ? " active" : ""}`}
               key={i}
               role="button"
               aria-label={`Show slide ${i + 1}`}

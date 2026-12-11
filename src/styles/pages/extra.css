@@ -40,3 +40,8 @@ header.responsive .aresp { display: flex; align-items: center; justify-content: 
   .mmx-slide { flex-basis: 100%; }
   .mmx-feat { flex-basis: 33.3333%; }
 }
+.mmx-dots { float: left; width: 100%; text-align: center; margin-top: 10px; user-select: none; }
+.mmx-dots > div { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; }
+.mmx-dot { display: inline-block; cursor: pointer; padding: 6px 0; }
+.mmx-dot span { display: block; width: 20px; height: 3px; margin: 0 4px; background: #fff; opacity: 0.4; }
+.mmx-dot.active span, .mmx-dot:hover span { opacity: 1; }
