@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as EnglishRouteImport } from './routes/english'
 import { Route as LugandaRouteImport } from './routes/luganda'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as ApiSubtitleRouteImport } from './routes/api/subtitle'
 import { Route as MovieIdRouteImport } from './routes/movie.$id'
 import { Route as VjKindIdRouteImport } from './routes/vj.$kind.$id'
 
@@ -36,6 +37,11 @@ const SearchRoute = SearchRouteImport.update({
   path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiSubtitleRoute = ApiSubtitleRouteImport.update({
+  id: '/api/subtitle',
+  path: '/api/subtitle',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MovieIdRoute = MovieIdRouteImport.update({
   id: '/movie/$id',
   path: '/movie/$id',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/english': typeof EnglishRoute
   '/luganda': typeof LugandaRoute
   '/search': typeof SearchRoute
+  '/api/subtitle': typeof ApiSubtitleRoute
   '/movie/$id': typeof MovieIdRoute
   '/vj/$kind/$id': typeof VjKindIdRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/english': typeof EnglishRoute
   '/luganda': typeof LugandaRoute
   '/search': typeof SearchRoute
+  '/api/subtitle': typeof ApiSubtitleRoute
   '/movie/$id': typeof MovieIdRoute
   '/vj/$kind/$id': typeof VjKindIdRoute
 }
@@ -69,21 +77,36 @@ export interface FileRoutesById {
   '/english': typeof EnglishRoute
   '/luganda': typeof LugandaRoute
   '/search': typeof SearchRoute
+  '/api/subtitle': typeof ApiSubtitleRoute
   '/movie/$id': typeof MovieIdRoute
   '/vj/$kind/$id': typeof VjKindIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/english' | '/luganda' | '/search' | '/movie/$id' | '/vj/$kind/$id'
+    | '/'
+    | '/english'
+    | '/luganda'
+    | '/search'
+    | '/api/subtitle'
+    | '/movie/$id'
+    | '/vj/$kind/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/english' | '/luganda' | '/search' | '/movie/$id' | '/vj/$kind/$id'
+  to:
+    | '/'
+    | '/english'
+    | '/luganda'
+    | '/search'
+    | '/api/subtitle'
+    | '/movie/$id'
+    | '/vj/$kind/$id'
   id:
     | '__root__'
     | '/'
     | '/english'
     | '/luganda'
     | '/search'
+    | '/api/subtitle'
     | '/movie/$id'
     | '/vj/$kind/$id'
   fileRoutesById: FileRoutesById
@@ -93,6 +116,7 @@ export interface RootRouteChildren {
   EnglishRoute: typeof EnglishRoute
   LugandaRoute: typeof LugandaRoute
   SearchRoute: typeof SearchRoute
+  ApiSubtitleRoute: typeof ApiSubtitleRoute
   MovieIdRoute: typeof MovieIdRoute
   VjKindIdRoute: typeof VjKindIdRoute
 }
@@ -127,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/subtitle': {
+      id: '/api/subtitle'
+      path: '/api/subtitle'
+      fullPath: '/api/subtitle'
+      preLoaderRoute: typeof ApiSubtitleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/movie/$id': {
       id: '/movie/$id'
       path: '/movie/$id'
@@ -149,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnglishRoute: EnglishRoute,
   LugandaRoute: LugandaRoute,
   SearchRoute: SearchRoute,
+  ApiSubtitleRoute: ApiSubtitleRoute,
   MovieIdRoute: MovieIdRoute,
   VjKindIdRoute: VjKindIdRoute,
 }

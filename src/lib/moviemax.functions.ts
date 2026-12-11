@@ -156,7 +156,11 @@ export const getEnglishSources = createServerFn({ method: "GET" })
         subtitles: (s.subtitles ?? [])
           .filter((t) => t.url && t.label)
           .slice(0, 40)
-          .map((t) => ({ label: t.label as string, url: publicMedia(t.url) as string })),
+          .map((t) => ({
+            label: t.label as string,
+            // Relayed through /api/subtitle so the browser may load it as a <track>.
+            url: `/api/subtitle?u=${encodeURIComponent(publicMedia(t.url) as string)}`,
+          })),
       }));
   });
 
